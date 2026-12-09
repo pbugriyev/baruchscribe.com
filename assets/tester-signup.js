@@ -10,7 +10,7 @@
  *   the branded confirmation email.
  */
 (function () {
-  var SIGNUP_ENDPOINT = ""; // <- paste the Apps Script /exec URL here (see tester_signup/setup.md)
+  var SIGNUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbx2guZ7abDXLmdXFjOluAnshXkjT7MgiUvr7oM-XT6hvcWiA93G7NUkNtPu13tsLDnPsA/exec"; // <- paste the Apps Script /exec URL here (see tester_signup/setup.md)
 
   if (!SIGNUP_ENDPOINT) return;
 
