@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: HOME_TITLE, description: HOME_DESCRIPTION, images: ["https://baruchscribe.com/assets/og-image.png"] },
 };
-import { Headphones, Ear, MessageCircleQuestion, Timer, BookOpen, ClipboardList, HardDrive, HandHeart, Languages, MicOff, ShieldCheck, ArrowRight, Download, Sparkles } from "lucide-react";
+import { Headphones, Ear, MessageCircleQuestion, Timer, BookOpen, ClipboardList, HardDrive, HandHeart, Languages, MicOff, ShieldCheck, ArrowRight, Download, Sparkles, Users } from "lucide-react";
 
 const DL = "/download/";
 const tr = "transition-colors duration-200";
@@ -122,15 +122,22 @@ function CueTimeline() {
 }
 
 function Skills() {
-  const s = [["Listening well", 82], ["Getting to the heart", 64], ["Opening the Word", 41], ["Good homework", 70]] as const;
+  const groups = [
+    ["Love", ["Involvement and listening", "Hope in Christ"]],
+    ["Know", ["Gathering the facts", "Heart motives"]],
+    ["Speak", ["Faithful use of Scripture", "Calling to repentance with gentleness"]],
+    ["Do", ["Practical next steps and homework", "Prayer and dependence on God", "Connection to the church", "Staying within your role"]],
+  ] as const;
   return (
     <div className="mt-6 space-y-3">
-      {s.map(([n, v]) => (
-        <div key={n}>
-          <div className="flex justify-between text-xs"><span className={n === "Opening the Word" ? "text-[#324E66]" : "text-[#324E66]"}>{n}</span><span>{v}%</span></div>
-          <div className="mt-1 h-1.5 rounded-full bg-[#E8EFF4]"><div className={`h-full rounded-full ${n === "Opening the Word" ? "bg-[#324E66]" : "bg-[#9DB6C9]"}`} style={{ width: `${v}%` }} /></div>
+      {groups.map(([h, skills]) => (
+        <div key={h}>
+          <p className="text-[11px] font-medium uppercase tracking-wider text-[#4d6982]">{h}</p>
+          <ul className="mt-1 space-y-2">
+            {skills.map((n) => <li key={n} className="text-sm text-[#324E66]">{n}</li>)}
+          </ul>
         </div>))}
-      <p className="pt-2 text-xs text-[#4d6982]">Focus next time: <span className="text-[#324E66]">let a passage speak before you answer.</span></p>
+      <p className="pt-2 text-xs text-[#4d6982]">Prayer is never marked down just because it wasn't picked up.</p>
     </div>
   );
 }
@@ -175,12 +182,13 @@ export default function Home() {
           <Title k="Features" t="Everything stays in the background." />
           <div className="mt-16 grid gap-4 md:grid-cols-3">
             <Card icon={Headphones} title="A quiet earbud coach" body="Put the phone face down. Short cues arrive in natural pauses, never over your counselee.">{<CueTimeline />}</Card>
-            <Card icon={Sparkles} title="Coach Me and Growth path" body="After each session: what went well, where to grow, and one move for next time.">{<Skills />}</Card>
+            <Card icon={Sparkles} title="Coach Me and Growth Path" body="After each session, ten counseling skills drawn from Scripture, grouped under Love, Know, Speak, and Do. Each skill shows what the app heard in your own words, and tapping a skill shows the passages behind it.">{<Skills />}</Card>
             <Card icon={BookOpen} title="Scripture at the center" body="Passages from the session become homework and a take-home plan the counselee keeps.">{<Web />}</Card>
           </div>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <Card icon={ClipboardList} title="Intake to first-session brief" body="Import a filled intake form, or talk it through together in the first session." />
             <Card icon={HardDrive} title="Your notes, kept where you choose" body="Notes are stored on your device or in your own Google Drive or OneDrive. To write down live speech in the browser, audio is sent to AssemblyAI. We don't keep your notes." />
+            <Card icon={Users} title="Work with your overseer" body="A counselor can link up to two overseers, such as a pastor or supervisor, by invite only. After a session, the counselor can share a one-page Post-Session Coaching Report. It is encrypted on the phone before it is sent, and sharing is manual unless the counselor turns on automatic sharing. Overseers read shared reports at baruchscribe.com/overseer. They never see the counselor's notes, transcripts, or case reports."><a href="/overseer/" className={`mt-4 inline-block text-sm text-[#324E66] ${tr} hover:text-[#263d52] hover:underline`}>Overseer sign-in →</a></Card>
             <Card icon={HandHeart} title="Prayer at the start and end" body="A gentle prompt to open in prayer, and to close with the homework in view." />
             <Card icon={Languages} title="Languages" body="English is available now, from transcript to case report. Russian, Spanish and Korean are coming." />
             <Card icon={MicOff} title="Confession mode" body="One tap turns the microphone off. Nothing after that moment is transcribed." />
