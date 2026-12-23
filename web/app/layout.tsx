@@ -1,24 +1,52 @@
 import type { Metadata } from "next";
-import { Inter, Fraunces } from "next/font/google";
 import "./globals.css";
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
+
 const SITE = "https://baruchscribe.com";
-const DESCRIPTION = "Baruch Scribe follows a biblical counseling session quietly, keeps a faithful record, and offers gentle next questions, so your attention can stay on your counselee.";
+const TITLE = "Baruch Scribe | Session companion for biblical counselors and overseers";
+const DESCRIPTION =
+  "Baruch Scribe transcribes counseling sessions, drafts structured notes, and builds encrypted coaching reports so overseers can shepherd counselors well.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: "Baruch Scribe — a quiet companion for biblical counselors",
+  title: TITLE,
   description: DESCRIPTION,
+  alternates: { canonical: SITE },
   icons: { icon: "/favicon.png" },
   openGraph: {
     type: "website",
     siteName: "Baruch Scribe",
+    url: SITE,
     locale: "en_US",
-    images: [{ url: `${SITE}/assets/og-image.png`, width: 1200, height: 630, alt: "Baruch Scribe — a quiet companion for biblical counselors" }],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [
+      {
+        url: `${SITE}/assets/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: "Baruch Scribe for biblical counselors and overseers",
+      },
+    ],
   },
-  twitter: { card: "summary_large_image", images: [`${SITE}/assets/og-image.png`] },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [`${SITE}/assets/og-image.png`],
+  },
 };
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (<html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
-    <body className="bg-[#F7F4F3] font-sans text-[#3f5a72] antialiased">{children}</body></html>);
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body className="bg-[#F7F4F3] font-sans text-[#3E566B] antialiased">
+        {children}
+        <script src="/assets/tester-signup.js" defer />
+      </body>
+    </html>
+  );
 }

@@ -1,4 +1,170 @@
 @import "tailwindcss";
-@theme { --font-serif: var(--font-fraunces), Georgia, serif; --font-sans: var(--font-inter), system-ui, sans-serif; }
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-body { background: #F7F4F3; }
+@import "@fontsource/manrope/400.css";
+@import "@fontsource/manrope/500.css";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/manrope/700.css";
+
+@theme {
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --ease-b7: cubic-bezier(0.22, 1, 0.36, 1);
+  --bg-canvas: #F7F4F3;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EDEAE8;
+  --ink-primary: #1B2D3D;
+  --ink-brand: #324E66;
+  --ink-body: #3E566B;
+  --ink-muted: #526A80;
+  --border-subtle: #9DB6C9;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-body);
+  font-style: normal;
+  overflow-x: clip;
+}
+
+/* Enforce zero italics anywhere (B1) */
+*, *::before, *::after {
+  font-style: normal;
+}
+
+/* Named text styles (B1) using Tailwind scale only */
+.heading-1 {
+  @apply text-4xl sm:text-5xl font-semibold tracking-tight;
+  text-wrap: balance;
+}
+.heading-2 {
+  @apply text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight;
+  text-wrap: balance;
+}
+.heading-3 {
+  @apply text-2xl sm:text-3xl font-semibold tracking-tight;
+  text-wrap: balance;
+}
+.heading-4 {
+  @apply text-xl sm:text-2xl font-semibold tracking-tight;
+  text-wrap: balance;
+}
+.title-1 {
+  @apply text-xl font-medium;
+  text-wrap: balance;
+}
+.title-2 {
+  @apply text-lg font-medium;
+  text-wrap: balance;
+}
+.title-3 {
+  @apply text-base font-medium;
+}
+.title-4 {
+  @apply text-sm font-medium;
+}
+.title-5 {
+  @apply text-xs font-medium;
+}
+.body-1 {
+  @apply text-base font-semibold;
+  text-wrap: pretty;
+}
+.body-2 {
+  @apply text-base font-medium;
+  text-wrap: pretty;
+}
+.body-3 {
+  @apply text-base font-normal;
+  text-wrap: pretty;
+}
+.body-4 {
+  @apply text-sm font-semibold;
+  text-wrap: pretty;
+}
+.body-5 {
+  @apply text-sm font-medium;
+  text-wrap: pretty;
+}
+.body-6 {
+  @apply text-sm font-normal;
+  text-wrap: pretty;
+}
+.button-md {
+  @apply text-base font-semibold;
+}
+.button-sm {
+  @apply text-sm font-semibold;
+}
+.caption-1 {
+  @apply text-sm font-medium;
+}
+.caption-2 {
+  @apply text-sm font-normal;
+}
+.caption-3 {
+  @apply text-xs font-semibold;
+}
+.caption-4 {
+  @apply text-xs font-medium;
+}
+.caption-5 {
+  @apply text-xs font-normal;
+}
+
+/* B5 Hero heading text gradient (only allowed gradient) */
+.hero-heading-gradient {
+  background-image: linear-gradient(90deg, #1B2D3D 0%, #4A667E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.125rem;
+}
+
+/* B7 motion utilities */
+.motion-color {
+  transition-property: color, background-color, border-color, opacity;
+  transition-duration: 300ms;
+  transition-timing-function: var(--ease-b7);
+}
+
+.motion-layout {
+  transition-property: transform, opacity;
+  transition-duration: 500ms;
+  transition-timing-function: var(--ease-b7);
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition-property: transform, opacity;
+  transition-duration: 700ms;
+  transition-timing-function: var(--ease-b7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-hidden,
+  .reveal-visible {
+    opacity: 1;
+    transform: none;
+    transition: opacity 200ms linear;
+  }
+  .motion-layout,
+  .motion-color {
+    transition-duration: 150ms;
+  }
+}
